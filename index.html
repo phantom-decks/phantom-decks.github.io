@@ -44,19 +44,30 @@ label{display:block;font-size:12px;color:#8b94a7;margin-bottom:10px}input[type=r
 #boot path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.4s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes out{to{clip-path:inset(50% 0);visibility:hidden}}
 footer{text-align:center;padding:60px 0;border-top:1px solid var(--l);color:#8b94a7}footer b{display:block;font:italic 900 clamp(30px,7vw,80px) Bahnschrift,sans-serif;color:#fff}
-@media(max-width:760px){#sim{grid-template-columns:1fr}nav span{display:none}}
+#core{height:280vh;padding:0}.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.ex{position:relative;height:420px;perspective:1100px}.ex i{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px;border:3px solid #fff;background:#0b0e18cc;transform:translateY(calc(var(--z)*(24px + var(--p,0)*120px))) rotateX(60deg) rotateZ(calc(45deg + var(--p,0)*90deg))}
+.ex i:nth-child(1){--z:-1}.ex i:nth-child(2){--z:0}.ex i:nth-child(3){--z:1;border:3px dashed var(--b)}.ex i.on{box-shadow:0 0 60px var(--a);border-color:var(--a)}
+.info article{border-left:2px solid var(--l);padding:18px;opacity:.25;transition:.3s}.info article.on{opacity:1;border-color:var(--a);transform:translateX(12px)}
+@media(max-width:760px){.stick{grid-template-columns:1fr;align-content:center}.ex{height:300px;scale:.7}#sim{grid-template-columns:1fr}nav span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.tabs button[aria-selected=true]{background:var(--a);border-color:var(--a)}
+pre{position:relative;background:#000c;border:1px solid var(--l);border-left:3px solid var(--b);padding:16px;margin-top:12px;white-space:pre-wrap;word-break:break-all;font:13px/1.7 Consolas,monospace}
+#flow{width:100%;height:auto}#flow g{cursor:pointer}#flow rect{fill:#0b0e18;stroke:var(--l);stroke-width:2;transition:.3s}#flow g.on rect{stroke:var(--a);filter:drop-shadow(0 0 10px var(--a))}#flow text{fill:#fff;font:15px Bahnschrift,sans-serif;text-anchor:middle}
+#flow .wire{stroke:var(--b);stroke-width:2;stroke-dasharray:6 8;fill:none;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-14}}
+#pkt{fill:var(--a);opacity:0}
+.chips{margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
 <div id="boot" onclick="this.remove()"><svg width="180" viewBox="0 20 200 160" fill="none" stroke-width="5"><path d="M100 36L162 69L100 102L38 69Z" stroke="#fff"/><path d="M40 101L100 133L160 101" stroke="#fff"/><path d="M40 128L100 160L160 128" stroke="#35e0ff"/></svg><p>PHANTOM DECK · created by mateosz</p></div>
 <canvas id="fx"></canvas><div id="prog"></div><div id="hud"></div>
-<nav><b>phantom.deck</b><span><a class="btn" href="#lab">Szimulátor</a> <a class="btn" href="#tm">Terminál</a> <button id="openPal">Ctrl+K</button></span></nav>
+<nav><b>phantom.deck</b><span><a class="btn" href="#lab">Szimulátor</a> <a class="btn" href="#cli">CMD</a> <a class="btn" href="#tm">Terminál</a> <button id="openPal">Ctrl+K</button></span></nav>
 <header class="wrap">
   <h1>PHANTOM<br>DECK</h1>
   <p>A Spotify, ahogy te tervezed. <b>phantom.deck</b> · Windows · Spicetify</p>
   <p style="margin-top:22px"><a class="btn main" id="dl" href="https://github.com/permaszigetitapolgato-create/phantom-deck/releases/latest/download/PhantomDeck-Ignition.exe">⬇ LETÖLTÉS</a></p>
   <p id="ver" style="color:#8b94a7;font-size:13px">mindig a legfrissebb kiadás</p>
 </header>
-<section class="wrap rv" id="lab"><h2>Élő szimulátor</h2>
+<section id="core"><div class="stick wrap"><div class="ex"><i></i><i></i><i></i></div><div class="info"><article><h3>01 · Felület</h3>Átlátszó panelek, saját háttér, színek.</article><article><h3>02 · Motor</h3>Profilok, jelenetek, gyorsgombok.</article><article><h3>03 · Forge</h3>Aláírt frissítés egy kattintással.</article></div></div></section>
+<section class="wrap rv" id="lab"><h2>Élő szimulátor</h2><canvas id="scope" style="position:static;z-index:0;width:100%;height:70px;margin-bottom:12px;border:1px solid var(--l)"></canvas>
   <div id="sim">
     <div id="win"><div id="bg"></div><div class="p" id="side">≡</div><div class="p"><h3>Neked ajánljuk</h3><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="p" id="play"><button id="pp">▶</button><i></i></div></div>
     <div>
@@ -66,7 +77,7 @@ footer{text-align:center;padding:60px 0;border-top:1px solid var(--l);color:#8b9
       <label>Elmosás<input type="range" id="bl" min="0" max="20" value="0"></label>
       <label>Kiemelőszín <input type="color" id="col" value="#ff2a45"></label>
       <label>Saját kép (nem töltődik fel sehova)<input type="file" id="img" accept="image/*"></label>
-      <button id="flip">Elrendezés csere</button> <button id="zen">Zen mód</button> <button id="rnd">Véletlen</button>
+      <button id="flip">Elrendezés csere</button> <button id="zen">Zen mód</button> <button id="rnd">Véletlen</button> <button id="share">Link a beállításhoz</button>
     </div>
   </div>
 </section>
@@ -78,7 +89,19 @@ footer{text-align:center;padding:60px 0;border-top:1px solid var(--l);color:#8b9
   <div class="card rv"><b>Aláírt frissítés</b>ECDSA-aláírás, egy kattintás a Spotifyban.</div>
   <div class="card rv"><b>Telefonos távirányító</b>Otthoni hálózaton, Node.js-sel.</div>
 </div></section>
-<section class="wrap rv" id="tm"><h2>Terminál</h2><div id="term"><div id="out">phantom.deck konzol. Írd be: help</div>&gt; <input id="cmd" aria-label="parancs" autocomplete="off"></div>
+<section class="wrap rv" id="pipe"><h2>Frissítési csővezeték</h2>
+<svg id="flow" viewBox="0 0 800 110"><path class="wire" d="M150 55H650"/>
+<g data-i="0"><rect x="5" y="25" width="150" height="60" rx="4"/><text x="80" y="60">1 · Forge</text></g>
+<g data-i="1"><rect x="220" y="25" width="150" height="60" rx="4"/><text x="295" y="60">2 · Aláírás</text></g>
+<g data-i="2"><rect x="435" y="25" width="150" height="60" rx="4"/><text x="510" y="60">3 · GitHub</text></g>
+<g data-i="3"><rect x="645" y="25" width="150" height="60" rx="4"/><text x="720" y="60">4 · Spotify</text></g>
+<circle id="pkt" cy="55" r="9"/></svg>
+<p id="info" style="min-height:52px;color:#8b94a7">Kattints egy modulra, vagy indítsd el a szimulációt.</p><button id="run">▶ Kiadás szimulálása</button></section>
+<section class="wrap rv" id="cli"><h2>Ha a telepítő nem működik</h2>
+<p>Nyisd meg a <b>Win</b> gombbal a PowerShellt vagy a Parancssort (nem rendszergazdaként), másold be a sort, és nyomj Entert.</p>
+<div class="tabs chips" style="margin-top:14px"><button data-t="ps" aria-selected="true">PowerShell</button><button data-t="cmd" aria-selected="false">CMD</button><button data-t="man" aria-selected="false">Kézi telepítés .exe nélkül</button></div>
+<pre id="code"></pre><button id="copy">Másolás</button> <span id="hint" style="color:#8b94a7;font-size:13px"></span></section>
+<section class="wrap rv" id="tm"><h2>Terminál</h2><div id="term"><div class="chips" id="chips"></div><div id="out">phantom.deck konzol. Írd be: help</div><div style="display:flex;gap:8px"><span>&gt;</span><input id="cmd" aria-label="parancs" autocomplete="off" spellcheck="false" placeholder="help, majd Enter"></div><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button data-c="help">help</button><button data-c="verzio">verzió</button><button data-c="szin">szín</button><button data-c="flip">flip</button><button data-c="matrix">matrix</button><button data-c="clear">clear</button></div></div>
 <p style="color:#8b94a7;margin-top:16px">Telepítés: Spotify a spotify.com-ról, majd a setup futtatása (nem rendszergazdaként). A fájl nincs aláírva, a Windows figyelmeztethet. <a style="color:var(--b)" href="https://github.com/permaszigetitapolgato-create/phantom-deck">Forráskód</a></p></section>
 <footer><b>CREATED BY MATEOSZ</b>phantom.deck · nem hivatalos projekt, nincs kapcsolatban a Spotifyval</footer>
 <div id="pal"><div><input id="q" placeholder="Parancs…" autocomplete="off"><div id="list"></div></div></div>
@@ -111,10 +134,50 @@ function pal(open){$("#pal").style.display=open?"grid":"none";if(open){$("#q").v
 function list(){$("#list").replaceChildren(...Object.keys(actions).filter(n=>n.toLowerCase().includes($("#q").value.toLowerCase())).map(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{pal(false);actions[n]()};return b}))}
 $("#q").oninput=list;$("#openPal").onclick=()=>pal(true);$("#pal").onclick=e=>e.target.id==="pal"&&pal(false);
 addEventListener("keydown",e=>{if(e.ctrlKey&&e.key.toLowerCase()==="k"){e.preventDefault();pal(true)}if(e.key==="Escape")pal(false);if(e.key==="Enter"&&e.target.id==="q")$("#list button")?.click()});
-const cmds={help:"help · letoltes · verzio · szin · flip · zen · author · clear",author:"created by mateosz",
-  letoltes:()=>{$("#dl").click();return"Letöltés indul…"},verzio:()=>$("#ver").textContent,szin:()=>{random();return"Új téma."},flip:()=>{flip();return"Elrendezés cserélve."},zen:()=>{zen();return"Zen."}};
-$("#cmd").onkeydown=e=>{if(e.key!=="Enter")return;const v=e.target.value.trim().toLowerCase(),o=$("#out");e.target.value="";if(v==="clear"){o.textContent="";return}
-  const c=Object.hasOwn(cmds,v)?cmds[v]:"Ismeretlen parancs. help";o.textContent+=`\n> ${v}\n${typeof c==="function"?c():c}`;o.scrollTop=o.scrollHeight};
+const EXE=$("#dl").href,RAW="https://raw.githubusercontent.com/permaszigetitapolgato-create/phantom-deck/main/src/zero-panel.js";
+const CODE={ps:`$f="$env:TEMP\\PhantomDeck-Ignition.exe"; iwr "${EXE}" -OutFile $f -UseBasicParsing; Start-Process $f`,
+  cmd:`curl -fL -o "%TEMP%\\PhantomDeck-Ignition.exe" "${EXE}" && start "" "%TEMP%\\PhantomDeck-Ignition.exe"`,
+  man:`iwr "${RAW}" -OutFile "$env:APPDATA\\spicetify\\Extensions\\zero-panel.js" -UseBasicParsing\nspicetify config extensions zero-panel.js\nspicetify apply`};
+const HINT={ps:"Letölti a legfrissebb telepítőt és elindítja.",cmd:"Windows 10 (1803) vagy újabb kell hozzá.",man:"PowerShellben futtasd. A Spicetify legyen már telepítve."};
+let tab="ps";function show(k){tab=k;$("#code").textContent=CODE[k];$("#hint").textContent=HINT[k];$$("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k))}
+$$("[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));show("ps");
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(CODE[tab]);$("#hint").textContent="Vágólapra másolva ✔"}catch{getSelection().selectAllChildren($("#code"));$("#hint").textContent="Kijelöltem, nyomj Ctrl+C-t."}};
+const STEP=["Forge: beírod, mi változott, és elindítod a kiadást.","Aláírás: a kód a gépeden lévő titkos kulccsal kap ECDSA-aláírást.","GitHub: lefordítja a telepítőt és közzéteszi a kiadást.","Spotify: ellenőrzi az aláírást, majd egy kattintásra telepít."];
+const nodes=$$("#flow g"),pick=i=>{nodes.forEach((n,j)=>n.classList.toggle("on",i===j));$("#info").textContent=STEP[i]};
+nodes.forEach((n,i)=>n.onclick=()=>pick(i));let busy=false;
+function run(){if(busy)return;busy=true;const p=$("#pkt"),X=[80,295,510,720];p.style.opacity=1;let t0;
+  const step=now=>{t0??=now;const t=Math.min(3,(now-t0)/1100),i=Math.min(2,Math.floor(t)),k=t-i,e=k*k*(3-2*k);p.setAttribute("cx",X[i]+(X[i+1]-X[i])*e);pick(Math.round(t));
+    if(t<3)requestAnimationFrame(step);else{busy=false;p.style.opacity=0}};requestAnimationFrame(step)}
+$("#run").onclick=run;
+const say=t=>{const o=$("#out");o.textContent+="\n"+t;o.scrollTop=o.scrollHeight};
+const cmds={help:()=>"Parancsok: "+Object.keys(cmds).join(", "),letoltes:()=>{$("#dl").click();return"Letöltés indul…"},verzio:()=>$("#ver").textContent,
+  cmd:()=>{show("cmd");go("#cli");return CODE.cmd},powershell:()=>{show("ps");go("#cli");return CODE.ps},kezi:()=>{show("man");go("#cli");return CODE.man},
+  szin:()=>{random();return"Új téma."},flip:()=>{flip();return"Elrendezés cserélve."},zen:()=>{zen();return"Zen mód átváltva."},kiadas:()=>{go("#pipe");run();return"Szimuláció indul."},
+  modulok:()=>$$(".card b").map(b=>b.textContent).join("\n"),author:()=>"created by mateosz",ido:()=>new Date().toLocaleString("hu-HU"),clear:()=>""};
+const past=[];let at=0;
+function exec(raw){const v=raw.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(!v)return;past.push(v);at=past.length;
+  if(v==="clear"){$("#out").textContent="";return}say("> "+v);say(Object.hasOwn(cmds,v)?cmds[v]():"Ismeretlen parancs. Írd be: help")}
+$("#cmd").onkeydown=e=>{const i=e.target;
+  if(e.key==="Enter"){exec(i.value);i.value=""}
+  else if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();at=Math.max(0,Math.min(past.length,at+(e.key==="ArrowUp"?-1:1)));i.value=past[at]||""}
+  else if(e.key==="Tab"&&i.value){const m=Object.keys(cmds).find(c=>c.startsWith(i.value.toLowerCase()));if(m&&m!==i.value){e.preventDefault();i.value=m}}};
+for(const c of ["help","letoltes","verzio","powershell","cmd","kiadas","szin","clear"]){const b=document.createElement("button");b.textContent=c;b.onclick=()=>exec(c);$("#chips").append(b)}
+$("#term").onclick=e=>{if(!e.target.closest("button")&&!getSelection().toString())$("#cmd").focus({preventScroll:true})};
+Object.assign(actions,{"Telepítés CMD / PowerShell":()=>go("#cli"),"Kiadás szimulálása":()=>cmds.kiadas()});
 fetch("https://api.github.com/repos/permaszigetitapolgato-create/phantom-deck/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
   const a=r.assets.find(x=>x.name.endsWith(".exe"));$("#ver").textContent=`${r.tag_name} · ${a?a.download_count:0} letöltés`}).catch(()=>{});
+
+const core=$("#core"),plates=$$(".ex i"),arts=$$(".info article");
+function explode(){const r=core.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),n=Math.min(2,p*3|0);core.style.setProperty("--p",Math.min(1,p*2.5));plates.forEach((x,i)=>x.classList.toggle("on",i===n));arts.forEach((x,i)=>x.classList.toggle("on",i===n))}
+addEventListener("scroll",explode,{passive:true});explode();
+const sc=$("#scope"),sg=sc.getContext("2d");let ph=0;
+function scope(){const w=sc.width=sc.clientWidth,h=sc.height=70,amp=timer?26:5;sg.strokeStyle=getComputedStyle(root).getPropertyValue("--a");sg.lineWidth=2;sg.beginPath();
+ for(let x=0;x<=w;x+=3)sg.lineTo(x,h/2+Math.sin(x*.045+ph)*Math.sin(x*.011+ph*.6)*amp);sg.stroke();ph+=timer?.14:.03;if(!still)requestAnimationFrame(scope)}scope();
+$$("h2").forEach(h=>{const text=h.textContent;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();if(still)return;let k=0;const id=setInterval(()=>{h.textContent=[...text].map((c,i)=>i<k||c===" "?c:"<>/#01"[Math.random()*6|0]).join("");if(k++>text.length){clearInterval(id);h.textContent=text}},35)}).observe(h)});
+const dl=$("#dl");dl.onpointermove=e=>{const r=dl.getBoundingClientRect();dl.style.translate=`${(e.clientX-r.left-r.width/2)*.2}px ${(e.clientY-r.top-r.height/2)*.35}px`};dl.onpointerleave=()=>dl.style.translate="";
+const keys=["--o","--r","br","bl","col"],ctl=k=>k[0]==="-"?$(`[data-v="${k}"]`):$("#"+k);
+$("#share").onclick=async e=>{location.hash=new URLSearchParams(keys.map(k=>[k,ctl(k).value]));try{await navigator.clipboard.writeText(location.href);e.target.textContent="Link másolva ✓"}catch{e.target.textContent="Másold ki a címsorból"}};
+const saved=new URLSearchParams(location.hash.slice(1));
+keys.forEach(k=>{const v=saved.get(k);if(v&&/^#?[\w.]+$/.test(v)){const i=ctl(k);i.value=v;i.oninput({target:i})}});
+Object.assign(actions,{"Rétegek":()=>go("#core"),"Lejátszás":()=>$("#pp").click()});
 </script></body></html>
