@@ -1,152 +1,120 @@
 <!doctype html>
-<html lang="hu">
-<head>
-<meta name="google-site-verification" content="hmEYQnM3LBiKSLOdczNj2ssBx4dVesEJkblEdeGadwM" />
-<meta name="google-site-verification" content="hmEYQnM3LBiKSLOdczNj2ssBx4dVesEJkblEdeGadwM" />
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MateoszDeck · PHANTOM DECK Spotify mod letöltés</title>
-<meta name="description" content="MateoszDeck – PHANTOM DECK by mateosz: Spicetify mod Windowsra, saját háttérképpel, letisztult Spotify felülettel és aláírt frissítésekkel.">
+<html lang="hu"><head><meta charset="utf-8"><meta name="google-site-verification" content="hmEYQnM3LBiKSLOdczNj2ssBx4dVesEJkblEdeGadwM" /><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>phantom.deck · PHANTOM DECK Spotify mod letöltés · by mateosz</title>
+<meta name="description" content="phantom.deck: egyedi Spicetify mod Windowsra saját háttérrel, letisztult felülettel és aláírt frissítésekkel. Created by mateosz.">
 <link rel="canonical" href="https://phantom-decks.github.io/">
-<meta property="og:title" content="MateoszDeck · PHANTOM DECK Spotify mod letöltés">
-<meta property="og:description" content="Egyedi Spicetify mod Windowsra.">
-<meta property="og:url" content="https://phantom-decks.github.io/">
-<meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PHANTOM DECK","alternateName":"MateoszDeck","operatingSystem":"Windows","applicationCategory":"MultimediaApplication","author":{"@type":"Person","name":"mateosz"},"url":"https://phantom-decks.github.io/"}</script>
 <style>
-:root{--bg:#07080c;--ink:#f4f6fb;--mute:#8b94a7;--line:#1f2535;--red:#ff2a45;--cy:#35e0ff}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px;mask-image:radial-gradient(#000 20%,transparent 75%)}
-h1,h2,h3,.btn,.mono{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
-.wrap{width:min(1060px,92vw);margin:auto}
-header{min-height:92vh;display:grid;place-content:center;text-align:center}
-h1{font-size:clamp(44px,11vw,128px);line-height:.95;letter-spacing:.04em;text-shadow:3px 0 var(--red),-3px 0 var(--cy)}
-header p{color:var(--mute);max-width:520px;margin:22px auto}
-.btn{display:inline-block;margin:6px;padding:14px 30px;border:1px solid var(--line);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.1em;transition:transform .2s,border-color .2s}
-.btn:hover,.btn:focus-visible{transform:translateY(-3px);border-color:var(--cy)}
-.btn.main{background:var(--red);border-color:var(--red)}
-h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
-section{padding:90px 0}
-
-#deck{height:300vh;padding:0}
-.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
-.plates{position:relative;height:420px;perspective:1100px}
-.plate{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px;border:3px solid var(--ink);background:#0d1019cc;transform:translateY(calc(var(--z)*(30px + var(--p,0)*120px))) rotateX(60deg) rotateZ(45deg);transition:border-color .3s,box-shadow .3s}
-.plate:nth-child(1){--z:1;border-style:dashed;border-color:var(--cy)}
-.plate:nth-child(2){--z:0}
-.plate:nth-child(3){--z:-1}
-.plate:nth-child(3)::after{content:"";position:absolute;inset:30%;background:var(--red)}
-.plate.on{box-shadow:0 0 0 1px var(--red),0 0 60px #ff2a4588}
-.info article{border-left:2px solid var(--line);padding:18px 24px;opacity:.3;transition:opacity .3s,border-color .3s}
-.info article.on{opacity:1;border-color:var(--red)}
-
-.demo{border:1px solid var(--line);border-radius:6px;padding:34px;--a:#ff2a45;background:radial-gradient(circle at 80% 0,color-mix(in srgb,var(--a) 28%,transparent),transparent 60%),#0a0c12;transition:background .3s}
-.chips button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:30px;padding:6px 18px;margin:0 8px 8px 0;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.bar{height:5px;background:#ffffff1a;margin:34px 0 8px;border-radius:5px}
-.bar i{display:block;height:100%;width:62%;background:var(--a);border-radius:5px;transition:background .3s}
-
-dl{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
-dt,dd{padding:16px 0;border-bottom:1px solid var(--line)}
-dt{font-weight:700}
-dd{color:var(--mute)}
-ol{list-style:none;counter-reset:s}
-ol li{counter-increment:s;display:flex;gap:22px;padding:14px 0}
-ol li::before{content:counter(s);font:800 34px Bahnschrift,sans-serif;color:var(--red);min-width:30px}
-code{background:#141826;padding:2px 7px;border-radius:3px}
-footer{border-top:1px solid var(--line);padding:50px 0;text-align:center;color:var(--mute);font-size:14px}
-footer b{display:block;font:italic 900 clamp(30px,7vw,70px) Bahnschrift,sans-serif;color:var(--ink);text-transform:uppercase}
-
-@media(max-width:760px){
-  .stage{grid-template-columns:1fr;align-content:center;gap:0}
-  .plates{height:330px;scale:.7;margin:-40px 0}
-  .info article{padding:8px 16px;font-size:15px}
-  dl{grid-template-columns:1fr}
-  dt{border:0;padding-bottom:0}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-</head>
-<body>
+:root{--a:#ff2a45;--b:#35e0ff;--l:#222a3c}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:#06070b;color:#eef1f8;font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,nav,button,.btn{font-family:Bahnschrift,"DIN Alternate",sans-serif}
+canvas{position:fixed;inset:0;z-index:-1}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b));z-index:9}
+#hud{position:fixed;right:14px;bottom:10px;font:11px Consolas,monospace;color:var(--b);z-index:9;pointer-events:none}
+nav{position:fixed;top:3px;width:100%;display:flex;justify-content:space-between;padding:12px 4vw;backdrop-filter:blur(8px);z-index:8;letter-spacing:.2em}
+.wrap{width:min(1100px,92vw);margin:auto}section{padding:90px 0}
+header{min-height:100vh;display:grid;place-content:center;text-align:center}
+h1{font-size:clamp(48px,12vw,150px);line-height:.9;cursor:default;text-shadow:3px 0 var(--a),-3px 0 var(--b)}
+h1:hover{animation:gl .3s steps(2) 3}@keyframes gl{50%{transform:skewX(12deg);text-shadow:-9px 0 var(--a),9px 0 var(--b)}}
+h2{font-size:clamp(28px,5vw,52px);margin-bottom:20px}
+.btn,button{font-size:14px;color:#eef1f8;background:#0e1220;border:1px solid var(--l);border-radius:3px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+.btn:hover,button:hover{border-color:var(--b);transform:translateY(-2px)}
+.main{background:var(--a);border-color:var(--a);font-size:17px;padding:16px 36px;font-weight:700;letter-spacing:.12em}
+#sim{display:grid;grid-template-columns:1fr 250px;gap:18px}
+#win{--o:.55;--r:12px;position:relative;height:420px;border:1px solid var(--l);border-radius:8px;overflow:hidden;display:grid;grid-template:1fr 70px/64px 1fr;gap:8px;padding:8px}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,var(--a),transparent 45%),radial-gradient(circle at 25% 80%,var(--b),transparent 40%),#111;background-size:cover;background-position:center}
+.p{position:relative;background:rgb(6 8 14/var(--o));border-radius:var(--r);padding:12px;transition:.3s}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles i{aspect-ratio:1;border-radius:var(--r);background:linear-gradient(135deg,#ffffff33,#ffffff08);transition:.25s}.tiles i:hover{transform:translateY(-6px)}
+#play{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px}
+#play i{height:4px;width:45%;background:linear-gradient(90deg,var(--a) var(--t,10%),#fff3 0)}
+#win.flip{grid-template:70px 1fr/1fr 64px}#win.flip #play{order:-1}#win.flip #side{order:2}
+#win.zen .p{background:none}
+label{display:block;font-size:12px;color:#8b94a7;margin-bottom:10px}input[type=range]{width:100%;accent-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#0b0e18cc;border:1px solid var(--l);padding:22px;transform-style:preserve-3d;transition:transform .15s,border-color .2s}
+.card:hover{border-color:var(--a)}.card b{display:block;font-size:20px;color:var(--b)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+#term{background:#000c;border:1px solid var(--l);border-radius:6px;padding:16px;font:13px Consolas,monospace}
+#out{height:200px;overflow:auto;white-space:pre-wrap;color:var(--b)}
+#cmd,#q{width:100%;background:none;border:0;outline:0;color:#fff;font:inherit}
+#pal{position:fixed;inset:0;background:#000a;z-index:20;display:none;place-items:start center;padding-top:18vh}
+#pal>div{width:min(460px,92vw);background:#0b0e18;border:1px solid var(--b);border-radius:8px;padding:14px}
+#pal button{display:block;width:100%;text-align:left;margin-top:6px}
+#boot{position:fixed;inset:0;background:#06070b;z-index:30;display:grid;place-content:center;justify-items:center;animation:out .6s 2.2s forwards}
+#boot path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes out{to{clip-path:inset(50% 0);visibility:hidden}}
+footer{text-align:center;padding:60px 0;border-top:1px solid var(--l);color:#8b94a7}footer b{display:block;font:italic 900 clamp(30px,7vw,80px) Bahnschrift,sans-serif;color:#fff}
+@media(max-width:760px){#sim{grid-template-columns:1fr}nav span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style></head><body>
+<div id="boot" onclick="this.remove()"><svg width="180" viewBox="0 20 200 160" fill="none" stroke-width="5"><path d="M100 36L162 69L100 102L38 69Z" stroke="#fff"/><path d="M40 101L100 133L160 101" stroke="#fff"/><path d="M40 128L100 160L160 128" stroke="#35e0ff"/></svg><p>PHANTOM DECK · created by mateosz</p></div>
+<canvas id="fx"></canvas><div id="prog"></div><div id="hud"></div>
+<nav><b>phantom.deck</b><span><a class="btn" href="#lab">Szimulátor</a> <a class="btn" href="#tm">Terminál</a> <button id="openPal">Ctrl+K</button></span></nav>
 <header class="wrap">
   <h1>PHANTOM<br>DECK</h1>
-  <h2 class="alias" style="font-size:18px;letter-spacing:.5em;margin:18px 0 0;color:#35e0ff">MATEOSZDECK</h2>
-  <p>Spicetify mod Windowsra. A háttérképed az egész ablakot kitölti, a felület pedig félreáll az útjából.</p>
-  <div>
-    <a class="btn main" href="https://github.com/permaszigetitapolgato-create/phantom-deck/releases/latest/download/PhantomDeck-Ignition.exe">LETÖLTÉS</a>
-    <a class="btn" href="#deck">MI VAN BENNE?</a>
-  </div>
+  <p>A Spotify, ahogy te tervezed. <b>phantom.deck</b> · Windows · Spicetify</p>
+  <p style="margin-top:22px"><a class="btn main" id="dl" href="https://github.com/permaszigetitapolgato-create/phantom-deck/releases/latest/download/PhantomDeck-Ignition.exe">⬇ LETÖLTÉS</a></p>
+  <p id="ver" style="color:#8b94a7;font-size:13px">mindig a legfrissebb kiadás</p>
 </header>
-
-<section id="deck" class="wrap">
-  <div class="stage">
-    <div class="plates" aria-hidden="true"><div class="plate"></div><div class="plate"></div><div class="plate"></div></div>
-    <div class="info">
-      <article><h3>Felület</h3><p>Átlátszó panelek, saját kép, színek, szűrők és stílusok.</p></article>
-      <article><h3>Motor</h3><p>Profilok, gyorsgombok, dalszöveg és ambient mód, időzítők, statisztika.</p></article>
-      <article><h3>Forge</h3><p>Aláírt frissítések, amelyek a Spotifyon belül, egy kattintással települnek.</p></article>
+<section class="wrap rv" id="lab"><h2>Élő szimulátor</h2>
+  <div id="sim">
+    <div id="win"><div id="bg"></div><div class="p" id="side">≡</div><div class="p"><h3>Neked ajánljuk</h3><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="p" id="play"><button id="pp">▶</button><i></i></div></div>
+    <div>
+      <label>Panelek sötétsége<input type="range" data-v="--o" min="0" max="1" step=".05" value=".55"></label>
+      <label>Lekerekítés<input type="range" data-v="--r" data-u="px" min="0" max="34" value="12"></label>
+      <label>Fényerő<input type="range" id="br" min="30" max="140" value="100"></label>
+      <label>Elmosás<input type="range" id="bl" min="0" max="20" value="0"></label>
+      <label>Kiemelőszín <input type="color" id="col" value="#ff2a45"></label>
+      <label>Saját kép (nem töltődik fel sehova)<input type="file" id="img" accept="image/*"></label>
+      <button id="flip">Elrendezés csere</button> <button id="zen">Zen mód</button> <button id="rnd">Véletlen</button>
     </div>
   </div>
 </section>
-
-<section class="wrap">
-  <h2>Próbáld ki a hangulatot</h2>
-  <div class="demo">
-    <div class="chips" role="group" aria-label="Stílus">
-      <button data-c="#ff2a45" aria-pressed="true">Versenypálya</button>
-      <button data-c="#35e0ff" aria-pressed="false">Jég</button>
-      <button data-c="#ffc857" aria-pressed="false">Arany</button>
-      <button data-c="#d7b3ff" aria-pressed="false">Álom</button>
-    </div>
-    <div class="bar"><i></i></div>
-    <p class="mono">Szemléltetés: a kiemelőszín így változik a lejátszón.</p>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>Amit tud</h2>
-  <dl>
-    <dt>Parancspaletta</dt><dd>Ctrl+K, és beírod, mit szeretnél.</dd>
-    <dt>Jelenetek</dt><dd>Minden lejátszási listának saját kinézete lehet.</dd>
-    <dt>Pillanatok</dt><dd>Elmented egy dal kedvenc másodpercét.</dd>
-    <dt>Távirányító</dt><dd>A telefonodról vezérled az otthoni hálózaton. Node.js kell hozzá.</dd>
-    <dt>Visszaállás</dt><dd>Ha egy frissítés nem indul el, a beépített verzió tér vissza.</dd>
-  </dl>
-</section>
-
-<section class="wrap">
-  <h2>Telepítés</h2>
-  <ol>
-    <li><div>Telepítsd a Spotifyt a spotify.com-ról (nem a Microsoft Store-ból), és jelentkezz be.</div></li>
-    <li><div>Töltsd le a <code>PhantomDeck-Ignition.exe</code> fájlt, és futtasd, <b>nem</b> rendszergazdaként.</div></li>
-    <li><div>Kattints a Telepítés gombra. Ha a Spicetify hiányzik, rákérdez.</div></li>
-  </ol>
-  <p style="color:var(--mute)">A telepítő nincs digitálisan aláírva, ezért a Windows figyelmeztethet. A teljes forráskód a <a style="color:var(--cy)" href="https://github.com/permaszigetitapolgato-create/phantom-deck">GitHubon</a> olvasható.</p>
-</section>
-
-<footer>
-  <b>created by mateosz</b>
-  Nem hivatalos projekt, nincs kapcsolatban a Spotifyval.
-</footer>
-
+<section class="wrap"><h2>Modulok</h2><div class="grid">
+  <div class="card rv"><b>Parancspaletta</b>Ctrl+K a modban is: fényerő, profil, keresés.</div>
+  <div class="card rv"><b>Jelenetek</b>Lejátszási listánként más kinézet.</div>
+  <div class="card rv"><b>Dalszöveg és ambient</b>Teljes képernyős módok.</div>
+  <div class="card rv"><b>Pillanatok</b>Visszaugrás egy dal kedvenc másodpercére.</div>
+  <div class="card rv"><b>Aláírt frissítés</b>ECDSA-aláírás, egy kattintás a Spotifyban.</div>
+  <div class="card rv"><b>Telefonos távirányító</b>Otthoni hálózaton, Node.js-sel.</div>
+</div></section>
+<section class="wrap rv" id="tm"><h2>Terminál</h2><div id="term"><div id="out">phantom.deck konzol. Írd be: help</div>&gt; <input id="cmd" aria-label="parancs" autocomplete="off"></div>
+<p style="color:#8b94a7;margin-top:16px">Telepítés: Spotify a spotify.com-ról, majd a setup futtatása (nem rendszergazdaként). A fájl nincs aláírva, a Windows figyelmeztethet. <a style="color:var(--b)" href="https://github.com/permaszigetitapolgato-create/phantom-deck">Forráskód</a></p></section>
+<footer><b>CREATED BY MATEOSZ</b>phantom.deck · nem hivatalos projekt, nincs kapcsolatban a Spotifyval</footer>
+<div id="pal"><div><input id="q" placeholder="Parancs…" autocomplete="off"><div id="list"></div></div></div>
 <script>
-const deck = document.getElementById("deck"), plates = [...document.querySelectorAll(".plate")].reverse(), cards = [...document.querySelectorAll(".info article")];
-function update() {
-  const r = deck.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-  deck.style.setProperty("--p", Math.min(1, t * 3));
-  const at = Math.min(2, Math.floor(t * 3));
-  plates.forEach((p, i) => p.classList.toggle("on", i === at));
-  cards.forEach((c, i) => c.classList.toggle("on", i === at));
-}
-addEventListener("scroll", update, { passive: true });
-addEventListener("resize", update);
-update();
-const demo = document.querySelector(".demo"), chips = document.querySelectorAll(".chips button");
-chips.forEach(b => b.onclick = () => {
-  demo.style.setProperty("--a", b.dataset.c);
-  chips.forEach(x => x.setAttribute("aria-pressed", x === b));
-});
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,win=$("#win");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cv=$("#fx"),g=cv.getContext("2d");let W,H,mx=-999,my=-999,dots=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;dots=Array.from({length:Math.min(110,W/11)},()=>({x:Math.random()*W,y:Math.random()*H,vx:Math.random()-.5,vy:Math.random()-.5}))}
+function draw(){g.clearRect(0,0,W,H);const c=getComputedStyle(root).getPropertyValue("--a");
+  for(const d of dots){d.x=(d.x+d.vx*.5+W)%W;d.y=(d.y+d.vy*.5+H)%H;const k=Math.hypot(d.x-mx,d.y-my);
+    if(k<160){g.strokeStyle=c;g.globalAlpha=1-k/160;g.beginPath();g.moveTo(d.x,d.y);g.lineTo(mx,my);g.stroke()}
+    g.globalAlpha=.5;g.fillStyle="#fff";g.fillRect(d.x,d.y,2,2)}
+  g.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
+size();draw();addEventListener("resize",size);
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;$("#hud").textContent=`X ${mx|0}  Y ${my|0}`});
+addEventListener("scroll",()=>$("#prog").style.width=scrollY/(root.scrollHeight-innerHeight)*100+"%");
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});$$(".rv").forEach(x=>io.observe(x));
+$$(".card").forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${((e.clientY-r.top)/r.height-.5)*-14}deg)`};c.onpointerleave=()=>c.style.transform=""});
+$$("[data-v]").forEach(i=>i.oninput=()=>win.style.setProperty(i.dataset.v,i.value+(i.dataset.u||"")));
+const filt=()=>$("#bg").style.filter=`brightness(${$("#br").value}%) blur(${$("#bl").value}px)`;$("#br").oninput=$("#bl").oninput=filt;
+const accent=c=>{root.style.setProperty("--a",c);$("#col").value=c};$("#col").oninput=e=>accent(e.target.value);
+$("#img").onchange=e=>{const f=e.target.files[0];if(f)$("#bg").style.backgroundImage=`url(${URL.createObjectURL(f)})`};
+const flip=()=>win.classList.toggle("flip"),zen=()=>win.classList.toggle("zen");
+const random=()=>{accent("#"+(Math.random()*0xffffff|0).toString(16).padStart(6,"0"));$$("[data-v]").forEach(i=>{i.value=Math.random()*i.max;i.oninput()})};
+$("#flip").onclick=flip;$("#zen").onclick=zen;$("#rnd").onclick=random;
+let t=10,timer;$("#pp").onclick=e=>{if(timer){clearInterval(timer);timer=0;e.target.textContent="▶"}else{e.target.textContent="⏸";timer=setInterval(()=>$("#play i").style.setProperty("--t",(t=(t+1)%100)+"%"),200)}};
+const go=id=>$(id).scrollIntoView();
+const actions={"Letöltés":()=>$("#dl").click(),"Szimulátor":()=>go("#lab"),"Terminál":()=>{go("#tm");$("#cmd").focus({preventScroll:true})},"Elrendezés csere":flip,"Zen mód":zen,"Véletlen téma":random};
+function pal(open){$("#pal").style.display=open?"grid":"none";if(open){$("#q").value="";list();$("#q").focus()}}
+function list(){$("#list").replaceChildren(...Object.keys(actions).filter(n=>n.toLowerCase().includes($("#q").value.toLowerCase())).map(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{pal(false);actions[n]()};return b}))}
+$("#q").oninput=list;$("#openPal").onclick=()=>pal(true);$("#pal").onclick=e=>e.target.id==="pal"&&pal(false);
+addEventListener("keydown",e=>{if(e.ctrlKey&&e.key.toLowerCase()==="k"){e.preventDefault();pal(true)}if(e.key==="Escape")pal(false);if(e.key==="Enter"&&e.target.id==="q")$("#list button")?.click()});
+const cmds={help:"help · letoltes · verzio · szin · flip · zen · author · clear",author:"created by mateosz",
+  letoltes:()=>{$("#dl").click();return"Letöltés indul…"},verzio:()=>$("#ver").textContent,szin:()=>{random();return"Új téma."},flip:()=>{flip();return"Elrendezés cserélve."},zen:()=>{zen();return"Zen."}};
+$("#cmd").onkeydown=e=>{if(e.key!=="Enter")return;const v=e.target.value.trim().toLowerCase(),o=$("#out");e.target.value="";if(v==="clear"){o.textContent="";return}
+  const c=Object.hasOwn(cmds,v)?cmds[v]:"Ismeretlen parancs. help";o.textContent+=`\n> ${v}\n${typeof c==="function"?c():c}`;o.scrollTop=o.scrollHeight};
+fetch("https://api.github.com/repos/permaszigetitapolgato-create/phantom-deck/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+  const a=r.assets.find(x=>x.name.endsWith(".exe"));$("#ver").textContent=`${r.tag_name} · ${a?a.download_count:0} letöltés`}).catch(()=>{});
+</script></body></html>
