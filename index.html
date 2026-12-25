@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta name="google-site-verification" content="hmEYQnM3LBiKSLOdczNj2ssBx4dVesEJkblEdeGadwM" />
+<meta name="google-site-verification" content="hmEYQnM3LBiKSLOdczNj2ssBx4dVesEJkblEdeGadwM" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MateoszDeck · PHANTOM DECK Spotify mod letöltés</title>
+<meta name="description" content="MateoszDeck – PHANTOM DECK by mateosz: Spicetify mod Windowsra, saját háttérképpel, letisztult Spotify felülettel és aláírt frissítésekkel.">
+<link rel="canonical" href="https://phantom-decks.github.io/">
+<meta property="og:title" content="MateoszDeck · PHANTOM DECK Spotify mod letöltés">
+<meta property="og:description" content="Egyedi Spicetify mod Windowsra.">
+<meta property="og:url" content="https://phantom-decks.github.io/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PHANTOM DECK","alternateName":"MateoszDeck","operatingSystem":"Windows","applicationCategory":"MultimediaApplication","author":{"@type":"Person","name":"mateosz"},"url":"https://phantom-decks.github.io/"}</script>
+<style>
+:root{--bg:#07080c;--ink:#f4f6fb;--mute:#8b94a7;--line:#1f2535;--red:#ff2a45;--cy:#35e0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px;mask-image:radial-gradient(#000 20%,transparent 75%)}
+h1,h2,h3,.btn,.mono{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+.wrap{width:min(1060px,92vw);margin:auto}
+header{min-height:92vh;display:grid;place-content:center;text-align:center}
+h1{font-size:clamp(44px,11vw,128px);line-height:.95;letter-spacing:.04em;text-shadow:3px 0 var(--red),-3px 0 var(--cy)}
+header p{color:var(--mute);max-width:520px;margin:22px auto}
+.btn{display:inline-block;margin:6px;padding:14px 30px;border:1px solid var(--line);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.1em;transition:transform .2s,border-color .2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);border-color:var(--cy)}
+.btn.main{background:var(--red);border-color:var(--red)}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+section{padding:90px 0}
+
+#deck{height:300vh;padding:0}
+.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.plates{position:relative;height:420px;perspective:1100px}
+.plate{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px;border:3px solid var(--ink);background:#0d1019cc;transform:translateY(calc(var(--z)*(30px + var(--p,0)*120px))) rotateX(60deg) rotateZ(45deg);transition:border-color .3s,box-shadow .3s}
+.plate:nth-child(1){--z:1;border-style:dashed;border-color:var(--cy)}
+.plate:nth-child(2){--z:0}
+.plate:nth-child(3){--z:-1}
+.plate:nth-child(3)::after{content:"";position:absolute;inset:30%;background:var(--red)}
+.plate.on{box-shadow:0 0 0 1px var(--red),0 0 60px #ff2a4588}
+.info article{border-left:2px solid var(--line);padding:18px 24px;opacity:.3;transition:opacity .3s,border-color .3s}
+.info article.on{opacity:1;border-color:var(--red)}
+
+.demo{border:1px solid var(--line);border-radius:6px;padding:34px;--a:#ff2a45;background:radial-gradient(circle at 80% 0,color-mix(in srgb,var(--a) 28%,transparent),transparent 60%),#0a0c12;transition:background .3s}
+.chips button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:30px;padding:6px 18px;margin:0 8px 8px 0;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.bar{height:5px;background:#ffffff1a;margin:34px 0 8px;border-radius:5px}
+.bar i{display:block;height:100%;width:62%;background:var(--a);border-radius:5px;transition:background .3s}
+
+dl{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+dt,dd{padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}
+dd{color:var(--mute)}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:22px;padding:14px 0}
+ol li::before{content:counter(s);font:800 34px Bahnschrift,sans-serif;color:var(--red);min-width:30px}
+code{background:#141826;padding:2px 7px;border-radius:3px}
+footer{border-top:1px solid var(--line);padding:50px 0;text-align:center;color:var(--mute);font-size:14px}
+footer b{display:block;font:italic 900 clamp(30px,7vw,70px) Bahnschrift,sans-serif;color:var(--ink);text-transform:uppercase}
+
+@media(max-width:760px){
+  .stage{grid-template-columns:1fr;align-content:center;gap:0}
+  .plates{height:330px;scale:.7;margin:-40px 0}
+  .info article{padding:8px 16px;font-size:15px}
+  dl{grid-template-columns:1fr}
+  dt{border:0;padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>PHANTOM<br>DECK</h1>
+  <h2 class="alias" style="font-size:18px;letter-spacing:.5em;margin:18px 0 0;color:#35e0ff">MATEOSZDECK</h2>
+  <p>Spicetify mod Windowsra. A háttérképed az egész ablakot kitölti, a felület pedig félreáll az útjából.</p>
+  <div>
+    <a class="btn main" href="https://github.com/permaszigetitapolgato-create/phantom-deck/releases/latest/download/PhantomDeck-Ignition.exe">LETÖLTÉS</a>
+    <a class="btn" href="#deck">MI VAN BENNE?</a>
+  </div>
+</header>
+
+<section id="deck" class="wrap">
+  <div class="stage">
+    <div class="plates" aria-hidden="true"><div class="plate"></div><div class="plate"></div><div class="plate"></div></div>
+    <div class="info">
+      <article><h3>Felület</h3><p>Átlátszó panelek, saját kép, színek, szűrők és stílusok.</p></article>
+      <article><h3>Motor</h3><p>Profilok, gyorsgombok, dalszöveg és ambient mód, időzítők, statisztika.</p></article>
+      <article><h3>Forge</h3><p>Aláírt frissítések, amelyek a Spotifyon belül, egy kattintással települnek.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Próbáld ki a hangulatot</h2>
+  <div class="demo">
+    <div class="chips" role="group" aria-label="Stílus">
+      <button data-c="#ff2a45" aria-pressed="true">Versenypálya</button>
+      <button data-c="#35e0ff" aria-pressed="false">Jég</button>
+      <button data-c="#ffc857" aria-pressed="false">Arany</button>
+      <button data-c="#d7b3ff" aria-pressed="false">Álom</button>
+    </div>
+    <div class="bar"><i></i></div>
+    <p class="mono">Szemléltetés: a kiemelőszín így változik a lejátszón.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Amit tud</h2>
+  <dl>
+    <dt>Parancspaletta</dt><dd>Ctrl+K, és beírod, mit szeretnél.</dd>
+    <dt>Jelenetek</dt><dd>Minden lejátszási listának saját kinézete lehet.</dd>
+    <dt>Pillanatok</dt><dd>Elmented egy dal kedvenc másodpercét.</dd>
+    <dt>Távirányító</dt><dd>A telefonodról vezérled az otthoni hálózaton. Node.js kell hozzá.</dd>
+    <dt>Visszaállás</dt><dd>Ha egy frissítés nem indul el, a beépített verzió tér vissza.</dd>
+  </dl>
+</section>
+
+<section class="wrap">
+  <h2>Telepítés</h2>
+  <ol>
+    <li><div>Telepítsd a Spotifyt a spotify.com-ról (nem a Microsoft Store-ból), és jelentkezz be.</div></li>
+    <li><div>Töltsd le a <code>PhantomDeck-Ignition.exe</code> fájlt, és futtasd, <b>nem</b> rendszergazdaként.</div></li>
+    <li><div>Kattints a Telepítés gombra. Ha a Spicetify hiányzik, rákérdez.</div></li>
+  </ol>
+  <p style="color:var(--mute)">A telepítő nincs digitálisan aláírva, ezért a Windows figyelmeztethet. A teljes forráskód a <a style="color:var(--cy)" href="https://github.com/permaszigetitapolgato-create/phantom-deck">GitHubon</a> olvasható.</p>
+</section>
+
+<footer>
+  <b>created by mateosz</b>
+  Nem hivatalos projekt, nincs kapcsolatban a Spotifyval.
+</footer>
+
+<script>
+const deck = document.getElementById("deck"), plates = [...document.querySelectorAll(".plate")].reverse(), cards = [...document.querySelectorAll(".info article")];
+function update() {
+  const r = deck.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  deck.style.setProperty("--p", Math.min(1, t * 3));
+  const at = Math.min(2, Math.floor(t * 3));
+  plates.forEach((p, i) => p.classList.toggle("on", i === at));
+  cards.forEach((c, i) => c.classList.toggle("on", i === at));
+}
+addEventListener("scroll", update, { passive: true });
+addEventListener("resize", update);
+update();
+const demo = document.querySelector(".demo"), chips = document.querySelectorAll(".chips button");
+chips.forEach(b => b.onclick = () => {
+  demo.style.setProperty("--a", b.dataset.c);
+  chips.forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+</script>
+</body>
+</html>
