@@ -1,227 +1,96 @@
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="google-site-verification" content="hmEYQnM3LBiKSLOdczNj2ssBx4dVesEJkblEdeGadwM" /><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>phantom.deck · PHANTOM DECK Spotify mod letöltés · by mateosz</title>
-<meta name="description" content="phantom.deck: egyedi Spicetify mod Windowsra saját háttérrel, letisztult felülettel és aláírt frissítésekkel. Created by mateosz.">
+<meta name="description" content="phantom.deck: egyedi Spicetify mod Windowsra saját háttérrel és letisztult felülettel. Created by mateosz.">
 <link rel="canonical" href="https://phantom-decks.github.io/">
 <style>
-:root{--a:#ff2a45;--b:#35e0ff;--l:#222a3c}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}
-body{background:#06070b;color:#eef1f8;font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3,nav,button,.btn{font-family:Bahnschrift,"DIN Alternate",sans-serif}
-canvas{position:fixed;inset:0;z-index:-1}
-#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b));z-index:9}
-#hud{position:fixed;right:14px;bottom:10px;font:11px Consolas,monospace;color:var(--b);z-index:9;pointer-events:none}
-nav{position:fixed;top:3px;width:100%;display:flex;justify-content:space-between;padding:12px 4vw;backdrop-filter:blur(8px);z-index:8;letter-spacing:.2em}
-.wrap{width:min(1100px,92vw);margin:auto}section{padding:90px 0}
-header{min-height:100vh;display:grid;place-content:center;text-align:center}
-h1{font-size:clamp(48px,12vw,150px);line-height:.9;cursor:default;text-shadow:3px 0 var(--a),-3px 0 var(--b)}
-h1:hover{animation:gl .3s steps(2) 3}@keyframes gl{50%{transform:skewX(12deg);text-shadow:-9px 0 var(--a),9px 0 var(--b)}}
-h2{font-size:clamp(28px,5vw,52px);margin-bottom:20px}
-.btn,button{font-size:14px;color:#eef1f8;background:#0e1220;border:1px solid var(--l);border-radius:3px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
-.btn:hover,button:hover{border-color:var(--b);transform:translateY(-2px)}
-.main{background:var(--a);border-color:var(--a);font-size:17px;padding:16px 36px;font-weight:700;letter-spacing:.12em}
-#sim{display:grid;grid-template-columns:1fr 250px;gap:18px}
-#win{--o:.55;--r:12px;position:relative;height:420px;border:1px solid var(--l);border-radius:8px;overflow:hidden;display:grid;grid-template:1fr 70px/64px 1fr;gap:8px;padding:8px}
+:root{--a:#ff2a45;--b:#35e0ff;--l:#222a3c;--m:#8b94a7}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:#06070b linear-gradient(#ffffff07 1px,transparent 1px) 0 0/44px 44px;color:#eef1f8;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,summary,button,.btn{font-family:Bahnschrift,"DIN Alternate",sans-serif}
+nav{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 4vw;background:#06070bf2;border-bottom:1px solid var(--l);z-index:5}
+.w{width:min(1000px,92vw);margin:auto}section{padding:56px 0}h2{font-size:clamp(26px,4vw,40px);margin-bottom:16px;border-left:4px solid var(--a);padding-left:14px}
+button,.btn{font-size:14px;color:#eef1f8;background:#0e1220;border:1px solid var(--l);border-radius:4px;padding:9px 15px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--b);transform:translateY(-2px)}[aria-pressed=true],.main{background:var(--a);border-color:var(--a)}
+header{text-align:center;padding:90px 0 40px}h1{font-size:clamp(46px,11vw,128px);line-height:.95;text-shadow:3px 0 var(--a),-3px 0 var(--b)}
+header svg{width:150px;display:block;margin:0 auto 10px}header path{stroke-dasharray:420;animation:draw 1.6s ease both}@keyframes draw{from{stroke-dashoffset:420}}
+.main{font-size:17px;padding:15px 34px;font-weight:700;letter-spacing:.12em}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.box{background:#0b0e18;border:1px solid var(--l);border-radius:6px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.grid div{background:#0b0e18;border:1px solid var(--l);border-radius:6px;padding:18px;transition:transform .2s,border-color .2s}.grid div:hover{transform:translateY(-4px);border-color:var(--a)}.grid b{display:block;color:var(--b)}
+#sim{display:grid;grid-template-columns:1fr 230px;gap:16px}
+#win{--o:.55;--r:12px;position:relative;height:360px;border-radius:8px;overflow:hidden;display:grid;grid-template:minmax(0,1fr) 64px/56px minmax(0,1fr);gap:8px;padding:8px}
 #bg{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,var(--a),transparent 45%),radial-gradient(circle at 25% 80%,var(--b),transparent 40%),#111;background-size:cover;background-position:center}
-.p{position:relative;background:rgb(6 8 14/var(--o));border-radius:var(--r);padding:12px;transition:.3s}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles i{aspect-ratio:1;border-radius:var(--r);background:linear-gradient(135deg,#ffffff33,#ffffff08);transition:.25s}.tiles i:hover{transform:translateY(-6px)}
-#play{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px}
-#play i{height:4px;width:45%;background:linear-gradient(90deg,var(--a) var(--t,10%),#fff3 0)}
-#win.flip{grid-template:70px 1fr/1fr 64px}#win.flip #play{order:-1}#win.flip #side{order:2}
-#win.zen .p{background:none}
-label{display:block;font-size:12px;color:#8b94a7;margin-bottom:10px}input[type=range]{width:100%;accent-color:var(--a)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:#0b0e18cc;border:1px solid var(--l);padding:22px;transform-style:preserve-3d;transition:transform .15s,border-color .2s}
-.card:hover{border-color:var(--a)}.card b{display:block;font-size:20px;color:var(--b)}
-.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-#term{background:#000c;border:1px solid var(--l);border-radius:6px;padding:16px;font:13px Consolas,monospace}
-#out{height:200px;overflow:auto;white-space:pre-wrap;color:var(--b)}
-#cmd,#q{width:100%;background:none;border:0;outline:0;color:#fff;font:inherit}
-#pal{position:fixed;inset:0;background:#000a;z-index:20;display:none;place-items:start center;padding-top:18vh}
-#pal>div{width:min(460px,92vw);background:#0b0e18;border:1px solid var(--b);border-radius:8px;padding:14px}
-#pal button{display:block;width:100%;text-align:left;margin-top:6px}
-#boot{position:fixed;inset:0;background:#06070b;z-index:30;display:grid;place-content:center;justify-items:center;animation:out .6s 2.2s forwards}
-#boot path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.4s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes out{to{clip-path:inset(50% 0);visibility:hidden}}
-footer{text-align:center;padding:60px 0;border-top:1px solid var(--l);color:#8b94a7}footer b{display:block;font:italic 900 clamp(30px,7vw,80px) Bahnschrift,sans-serif;color:#fff}
-#core{height:280vh;padding:0}.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-.ex{position:relative;height:420px;perspective:1100px}.ex i{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px;border:3px solid #fff;background:#0b0e18cc;transform:translateY(calc(var(--z)*(24px + var(--p,0)*120px))) rotateX(60deg) rotateZ(calc(45deg + var(--p,0)*90deg))}
-.ex i:nth-child(1){--z:-1}.ex i:nth-child(2){--z:0}.ex i:nth-child(3){--z:1;border:3px dashed var(--b)}.ex i.on{box-shadow:0 0 60px var(--a);border-color:var(--a)}
-.info article{border-left:2px solid var(--l);padding:18px;opacity:.25;transition:.3s}.info article.on{opacity:1;border-color:var(--a);transform:translateX(12px)}
-@media(max-width:760px){.stick{grid-template-columns:1fr;align-content:center}.ex{height:300px;scale:.7}#sim{grid-template-columns:1fr}nav span{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
-.tabs button[aria-selected=true]{background:var(--a);border-color:var(--a)}
-pre{position:relative;background:#000c;border:1px solid var(--l);border-left:3px solid var(--b);padding:16px;margin-top:12px;white-space:pre-wrap;word-break:break-all;font:13px/1.7 Consolas,monospace}
-#flow{width:100%;height:auto}#flow g{cursor:pointer}#flow rect{fill:#0b0e18;stroke:var(--l);stroke-width:2;transition:.3s}#flow g.on rect{stroke:var(--a);filter:drop-shadow(0 0 10px var(--a))}#flow text{fill:#fff;font:15px Bahnschrift,sans-serif;text-anchor:middle}
-#flow .wire{stroke:var(--b);stroke-width:2;stroke-dasharray:6 8;fill:none;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-14}}
-#pkt{fill:var(--a);opacity:0}
-.chips{margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap}
-.tick{overflow:hidden;border-block:1px solid var(--l);white-space:nowrap;font:800 34px Bahnschrift,sans-serif;padding:12px 0;transform:rotate(-2deg) scale(1.03);background:#0b0e18}.tick div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
-#ex{height:260vh;padding:0}#ex>div{position:sticky;top:0;height:100vh;display:grid;place-content:center;justify-items:center;perspective:900px;overflow:hidden}.lay{width:200px;height:200px;margin:-78px;border:3px solid #fff;background:#0b0e18bb;transform:translateY(calc(var(--k)*var(--p,0)*150px)) rotateX(62deg) rotateZ(calc(45deg + var(--p,0)*180deg))}.lay:first-child{border-color:var(--a);margin-top:0}.lay:last-of-type{border:3px dashed var(--b)}#exl{margin-top:200px;font:700 24px Bahnschrift,sans-serif;text-align:center;min-height:40px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.stats b{display:block;font:900 clamp(40px,9vw,96px) Bahnschrift,sans-serif;color:var(--a)}
-details{border-bottom:1px solid var(--l);padding:16px 0}summary{cursor:pointer;font:700 19px Bahnschrift,sans-serif}details p{color:#8b94a7;margin-top:8px}
-#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:1px solid var(--b);border-radius:50%;pointer-events:none;z-index:40;transition:transform .08s,width .2s,height .2s,margin .2s;transform:translate(-99px,-99px)}#ring.big{width:64px;height:64px;margin:-32px;border-color:var(--a)}@media(pointer:coarse){#ring{display:none}}
-body{counter-reset:s}h2::before{counter-increment:s;content:"// " counter(s,decimal-leading-zero);display:block;font:14px Consolas,monospace;color:var(--b);letter-spacing:.3em}
-[data-w][aria-pressed=true]{border-color:var(--a);background:var(--a)}
-.box{background:#0b0e18cc;border:1px solid var(--l);border-radius:6px;padding:22px}
-#wave{position:static;width:100%;height:160px;background:#000;border:1px solid var(--l);z-index:0}
-#keys{display:flex;gap:4px;margin-top:10px}#keys button{flex:1;height:100px;padding:0;background:#eef1f8;color:#06070b;display:flex;align-items:end;justify-content:center;padding-bottom:8px}#keys button.on{background:var(--a);transform:translateY(4px)}
-#tap{width:150px;height:150px;border-radius:50%;font-size:34px;border:2px solid var(--a)}#tap.hit{box-shadow:0 0 0 14px #ff2a4533}
-#kb{display:flex;flex-wrap:wrap;gap:8px}#kb button{min-width:92px}#kb button.on{border-color:var(--a);box-shadow:0 0 18px var(--a)}
-.line{border-left:2px solid var(--l);padding-left:24px}.line div{position:relative;padding:12px 0}.line div::before{content:"";position:absolute;left:-31px;top:19px;width:12px;height:12px;background:#06070b;border:2px solid var(--b);transform:rotate(45deg)}
+.p{z-index:1;overflow:hidden;min-height:0;position:relative;background:rgb(6 8 14/var(--o));border-radius:var(--r);padding:10px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.tiles i{aspect-ratio:1;border-radius:var(--r);background:#ffffff26}
+#play{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px}#play i{height:4px;width:50%;background:#fff3;overflow:hidden}#play i::after{content:"";display:block;height:100%;background:var(--a);transform-origin:left;transform:scaleX(var(--t,.1))}
+#win.flip{grid-template:64px minmax(0,1fr)/minmax(0,1fr) 56px}#win.flip #play{order:-1}#win.flip #side{order:2}#win.zen .p{background:none}
+label{display:block;font-size:12px;color:var(--m);margin-bottom:8px}input[type=range]{width:100%;accent-color:var(--a)}
+#flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#flow button.on{border-color:var(--a);background:#2a0d16}
+pre,#out{background:#000;border:1px solid var(--l);border-radius:6px;padding:14px;font:13px/1.7 Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+#out{height:200px;overflow:auto;color:var(--b)}#cmd,#q{width:100%;background:#000;border:1px solid var(--l);border-radius:4px;color:#fff;padding:10px;font:inherit;margin-top:8px}
+#wave{width:100%;height:120px;background:#000;border-radius:4px}#keys{display:flex;gap:4px;margin-top:8px}#keys button{flex:1;height:80px;padding:0;background:#eef1f8;color:#000}#keys button.on{background:var(--a)}
+#tap{width:110px;height:110px;border-radius:50%;font-size:24px;border:2px solid var(--a)}#kb .on{border-color:var(--a)}
+details{border-bottom:1px solid var(--l);padding:14px 0}summary{cursor:pointer;font-size:18px}
+#pal{position:fixed;inset:0;background:#000c;z-index:9;display:none;justify-content:center;align-items:flex-start;padding-top:18vh}#pal>div{width:min(420px,92vw)}#list button{display:block;width:100%;text-align:left;margin-top:5px}
+footer{text-align:center;padding:50px 0;border-top:1px solid var(--l);color:var(--m)}footer b{display:block;font:italic 900 clamp(28px,6vw,66px) Bahnschrift,sans-serif;color:#fff}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:700px){#sim{grid-template-columns:1fr}#flow{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.logo{fill:none;stroke:#fff;stroke-width:8;overflow:visible}.logo .core{fill:var(--a);stroke:none}.logo .l3{stroke:var(--b);stroke-dasharray:12 8}
+.logo path{transition:transform .5s cubic-bezier(.2,.85,.2,1)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}.mini{width:30px;height:30px}
+.brand:hover .l1,.brand:hover .core{transform:translateY(-14px)}.brand:hover .l3{transform:translateY(14px)}
+.orbit{position:relative;width:230px;height:230px;margin:0 auto 14px;display:grid;place-items:center}.orbit::before,.orbit::after{content:"";position:absolute;inset:0;border:1px dashed #35e0ff66;border-radius:50%;animation:spin 24s linear infinite}.orbit::after{inset:18px;border-color:#ff2a4566;animation-direction:reverse}@keyframes spin{to{transform:rotate(1turn)}}
+header .big{width:150px;height:150px}header .big path{transition:none;animation:drop 1s cubic-bezier(.2,.85,.2,1) both}header .big .l3{animation-name:rise}header .big .l2{animation-delay:.15s}header .big .l1{animation-delay:.3s}header .big .core{animation-delay:.6s}
+@keyframes drop{from{opacity:0;transform:translateY(-90px)}}@keyframes rise{from{opacity:0;transform:translateY(90px)}}
+.orbit:hover .l1,.orbit:hover .core{translate:0 -18px}.orbit:hover .l3{translate:0 18px}
+h2{display:flex;align-items:center;gap:12px}.tag{width:34px;height:34px;flex:none}.js .rv .tag .l1,.js .rv .tag .core{transform:translateY(-40px)}.js .rv .tag .l3{transform:translateY(40px)}.js .rv.in .tag path{transform:none}
+#track{position:relative;height:44px;margin:0 12.5%;border-bottom:2px dashed var(--l)}.runner{position:absolute;bottom:4px;left:0;width:38px;height:38px;margin-left:-19px;transition:left .8s cubic-bezier(.6,0,.2,1)}
+.grid div{position:relative;overflow:hidden}.grid div::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,var(--a),var(--b));transform:scaleX(0);transform-origin:left;transition:transform .4s}.grid div:hover::after{transform:scaleX(1)}
+.foot{width:64px;height:64px;display:block;margin:0 auto 12px;animation:float 3s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-8px)}}
+@media(max-width:700px){#track{display:none}}
 </style></head><body>
-<div id="boot" onclick="this.remove()"><svg width="180" viewBox="0 20 200 160" fill="none" stroke-width="5"><path d="M100 36L162 69L100 102L38 69Z" stroke="#fff"/><path d="M40 101L100 133L160 101" stroke="#fff"/><path d="M40 128L100 160L160 128" stroke="#35e0ff"/></svg><p>PHANTOM DECK · created by mateosz</p></div>
-<canvas id="fx"></canvas><div id="prog"></div><div id="hud"></div>
-<nav><b>phantom.deck</b><span><a class="btn" href="#lab">Szimulátor</a> <a class="btn" href="#cli">CMD</a> <a class="btn" href="#tm">Terminál</a> <button id="openPal">Ctrl+K</button></span></nav>
-<header class="wrap">
-  <h1>PHANTOM<br>DECK</h1>
-  <p>A Spotify, ahogy te tervezed. <b>phantom.deck</b> · Windows · Spicetify</p>
-  <p style="margin-top:22px"><a class="btn main" id="dl" href="https://github.com/permaszigetitapolgato-create/phantom-deck/releases/latest/download/PhantomDeck-Ignition.exe">⬇ LETÖLTÉS</a></p>
-  <p id="ver" style="color:#8b94a7;font-size:13px">mindig a legfrissebb kiadás</p>
-</header>
-<section id="core"><div class="stick wrap"><div class="ex"><i></i><i></i><i></i></div><div class="info"><article><h3>01 · Felület</h3>Átlátszó panelek, saját háttér, színek.</article><article><h3>02 · Motor</h3>Profilok, jelenetek, gyorsgombok.</article><article><h3>03 · Frissítés</h3>Magától szól, ha új verzió van, és egy kattintással települ.</article></div></div></section>
-<div class="tick" aria-hidden="true"><div>PHANTOM.DECK ◆ SAJÁT HÁTTÉR ◆ TISZTA FELÜLET ◆ CREATED BY MATEOSZ ◆ PHANTOM.DECK ◆ SAJÁT HÁTTÉR ◆ TISZTA FELÜLET ◆ CREATED BY MATEOSZ ◆ PHANTOM.DECK ◆ SAJÁT HÁTTÉR ◆ TISZTA FELÜLET ◆ CREATED BY MATEOSZ ◆ PHANTOM.DECK ◆ SAJÁT HÁTTÉR ◆ TISZTA FELÜLET ◆ CREATED BY MATEOSZ ◆ </div></div>
-<section class="wrap rv stats"><div><b data-n="18">0</b>beállításfül</div><div><b data-n="6">0</b>kész stílus</div><div><b data-n="0">0</b>forint</div></section>
-<section class="wrap rv" id="lab"><h2>Élő szimulátor</h2><canvas id="scope" style="position:static;z-index:0;width:100%;height:70px;margin-bottom:12px;border:1px solid var(--l)"></canvas>
-  <div id="sim">
-    <div id="win"><div id="bg"></div><div class="p" id="side">≡</div><div class="p"><h3>Neked ajánljuk</h3><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="p" id="play"><button id="pp">▶</button><i></i></div></div>
-    <div>
-      <label>Panelek sötétsége<input type="range" data-v="--o" min="0" max="1" step=".05" value=".55"></label>
-      <label>Lekerekítés<input type="range" data-v="--r" data-u="px" min="0" max="34" value="12"></label>
-      <label>Fényerő<input type="range" id="br" min="30" max="140" value="100"></label>
-      <label>Elmosás<input type="range" id="bl" min="0" max="20" value="0"></label>
-      <label>Kiemelőszín <input type="color" id="col" value="#ff2a45"></label>
-      <label>Saját kép (nem töltődik fel sehova)<input type="file" id="img" accept="image/*"></label>
-      <button id="flip">Elrendezés csere</button> <button id="zen">Zen mód</button> <button id="rnd">Véletlen</button> <button id="share">Link a beállításhoz</button>
-    </div>
-  </div>
-</section>
-<section class="wrap"><h2>Modulok</h2><div class="grid">
-  <div class="card rv"><b>Parancspaletta</b>Ctrl+K a modban is: fényerő, profil, keresés.</div>
-  <div class="card rv"><b>Jelenetek</b>Lejátszási listánként más kinézet.</div>
-  <div class="card rv"><b>Dalszöveg és ambient</b>Teljes képernyős módok.</div>
-  <div class="card rv"><b>Pillanatok</b>Visszaugrás egy dal kedvenc másodpercére.</div>
-  <div class="card rv"><b>Aláírt frissítés</b>Ellenőrzött, egy kattintásos, a Spotifyon belül.</div>
-  <div class="card rv"><b>Telefonos távirányító</b>A telefonodról, otthoni hálózaton.</div>
-</div></section>
-<section class="wrap rv" id="pipe"><h2>Így frissül magától</h2>
-<svg id="flow" viewBox="0 0 800 110"><path class="wire" d="M150 55H650"/>
-<g data-i="0"><rect x="5" y="25" width="150" height="60" rx="4"/><text x="80" y="60">1 · Új verzió</text></g>
-<g data-i="1"><rect x="220" y="25" width="150" height="60" rx="4"/><text x="295" y="60">2 · Ellenőrzés</text></g>
-<g data-i="2"><rect x="435" y="25" width="150" height="60" rx="4"/><text x="510" y="60">3 · Telepítés</text></g>
-<g data-i="3"><rect x="645" y="25" width="150" height="60" rx="4"/><text x="720" y="60">4 · Kész</text></g>
-<circle id="pkt" cy="55" r="9"/></svg>
-<p id="info" style="min-height:52px;color:#8b94a7">Kattints egy modulra, vagy indítsd el a szimulációt.</p><button id="run">▶ Frissítés lejátszása</button></section>
-<section class="wrap rv" id="cli"><h2>Ha a telepítő nem működik</h2>
-<p>Nyisd meg a <b>Win</b> gombbal a PowerShellt vagy a Parancssort (nem rendszergazdaként), másold be a sort, és nyomj Entert.</p>
-<div class="tabs chips" style="margin-top:14px"><button data-t="ps" aria-selected="true">PowerShell</button><button data-t="cmd" aria-selected="false">CMD</button><button data-t="man" aria-selected="false">Kézi telepítés .exe nélkül</button></div>
-<pre id="code"></pre><button id="copy">Másolás</button> <span id="hint" style="color:#8b94a7;font-size:13px"></span></section>
-<section class="wrap rv" id="tm"><h2>Terminál</h2><div id="term"><div class="chips" id="chips"></div><div id="out">phantom.deck konzol. Írd be: help</div><div style="display:flex;gap:8px"><span>&gt;</span><input id="cmd" aria-label="parancs" autocomplete="off" spellcheck="false" placeholder="help, majd Enter"></div><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button data-c="help">help</button><button data-c="verzio">verzió</button><button data-c="szin">szín</button><button data-c="flip">flip</button><button data-c="matrix">matrix</button><button data-c="clear">clear</button></div></div>
-<p style="color:#8b94a7;margin-top:16px">Telepítés: Spotify a spotify.com-ról, majd a setup futtatása (nem rendszergazdaként). A fájl nincs aláírva, a Windows figyelmeztethet.</p></section>
-<section class="wrap rv" id="synth"><h2>Hanglabor</h2><p>Nyomd a billentyűket, vagy a gépen az <b>A S D F G H J K</b> gombokat. A vonal a valódi hullámformát rajzolja.</p>
-<div class="box" style="margin-top:14px"><canvas id="wave" width="900" height="160"></canvas><div id="keys"></div>
-<div class="chips" style="margin-top:12px"><button data-w="sine" aria-pressed="true">Szinusz</button><button data-w="square">Négyszög</button><button data-w="sawtooth">Fűrész</button><button data-w="triangle">Háromszög</button></div><p id="hz" style="color:var(--b);font-family:Consolas">-- Hz</p></div></section>
-<section class="wrap rv" id="bpm"><h2>Tempómérő</h2><p>Koppints a zene ütemére.</p><p style="margin:24px 0"><button id="tap">TAP</button></p><p id="bpmv" style="font:700 30px Bahnschrift">-- BPM</p></section>
-<section class="wrap rv" id="keysmap"><h2>Billentyűtérkép a modban</h2><div id="kb"></div><p id="kbi" style="margin-top:14px;color:#8b94a7;min-height:28px">Válassz egy kombinációt.</p></section>
-<section class="wrap rv" id="facts"><h2>Érdekességek</h2><div class="box"><p id="fact" style="font-size:22px;min-height:100px"></p><button id="nextf">Következő</button> <span id="fn" style="color:#8b94a7"></span></div></section>
-<section class="wrap rv"><h2>Hogyan indul el</h2><div class="line"><div><b>Letöltés.</b> A gomb mindig a legfrissebb telepítőt adja.</div><div><b>Telepítés.</b> Kiválasztod a bővítményt, az ikont és az intrót.</div><div><b>Intró.</b> A logó tervrajzból épül fel a Spotify indulásakor.</div><div><b>Testreszabás.</b> Háttér, stílus, profil, gyorsgombok.</div></div></section>
-<section class="wrap rv"><h2>Gyakori kérdések</h2>
-<details><summary>Kell hozzá valami előre?</summary><p>Windows és a spotify.com-ról telepített Spotify. A Spicetify telepítését a setup felajánlja.</p></details>
-<details><summary>Miért figyelmeztet a Windows?</summary><p>A telepítőnek nincs fizetős digitális tanúsítványa.</p></details>
-<details><summary>Eltávolítható?</summary><p>Igen, a telepítő Visszaállítás gombja kikapcsolja a modot.</p></details></section>
-<div id="ring"></div>
-<footer><b>CREATED BY MATEOSZ</b>phantom.deck · nem hivatalos projekt, nincs kapcsolatban a Spotifyval</footer>
-<div id="pal"><div><input id="q" placeholder="Parancs…" autocomplete="off"><div id="list"></div></div></div>
+<nav><a class="brand" href="#"><svg class="logo mini" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>phantom.deck</a><span><a class="btn" href="#lab">Szimulátor</a> <a class="btn" href="#cli">CMD</a> <button id="openPal">Ctrl+K</button></span></nav>
+<header class="w"><div class="orbit"><svg class="logo big" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg></div>
+<h1>PHANTOM<br>DECK</h1><p style="margin:16px 0 22px">A Spotify, ahogy te tervezed. Windows · Spicetify</p>
+<a class="btn main" id="dl" href="https://github.com/permaszigetitapolgato-create/phantom-deck/releases/latest/download/PhantomDeck-Ignition.exe">⬇ LETÖLTÉS</a><p id="ver" style="color:var(--m);font-size:13px;margin-top:10px">mindig a legfrissebb kiadás</p></header>
+<section class="w rv" id="lab"><h2><svg class="logo tag" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>Élő szimulátor</h2><div id="sim">
+<div id="win"><div id="bg"></div><div class="p" id="side">≡</div><div class="p"><h3>Neked ajánljuk</h3><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="p" id="play"><button id="pp">▶</button><i></i></div></div>
+<div><label>Panelek sötétsége<input type="range" data-v="--o" min="0" max="1" step=".05" value=".55"></label><label>Lekerekítés<input type="range" data-v="--r" data-u="px" min="0" max="30" value="12"></label><label>Fényerő<input type="range" id="br" min="30" max="140" value="100"></label><label>Kiemelőszín <input type="color" id="col" value="#ff2a45"></label><label>Saját kép (a gépeden marad)<input type="file" id="img" accept="image/*"></label><div class="row"><button id="flip">Csere</button><button id="zen">Zen</button><button id="rnd">Véletlen</button></div></div></div></section>
+<section class="w rv"><h2><svg class="logo tag" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>Modulok</h2><div class="grid"><div><b>Saját háttér</b>Teljes ablakos kép, szűrőkkel.</div><div><b>Jelenetek</b>Listánként más kinézet.</div><div><b>Dalszöveg és ambient</b>Teljes képernyős módok.</div><div><b>Pillanatok</b>Vissza a dal kedvenc másodpercére.</div><div><b>Parancspaletta</b>Ctrl+K a modban is.</div><div><b>Távirányító</b>Telefonról, otthoni hálózaton.</div></div></section>
+<section class="w rv"><h2><svg class="logo tag" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>Így frissül magától</h2><div id="track"><svg class="logo runner" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg></div><div id="flow"><button>1 · Új verzió</button><button>2 · Ellenőrzés</button><button>3 · Telepítés</button><button>4 · Kész</button></div><p id="info" style="margin:12px 0;color:var(--m)">Kattints egy lépésre, vagy játszd le.</p><button id="run">▶ Lejátszás</button></section>
+<section class="w rv" id="cli"><h2><svg class="logo tag" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>Ha a telepítő nem működik</h2><p>Nyisd meg a PowerShellt vagy a Parancssort (nem rendszergazdaként), és illeszd be a sort.</p><div class="row"><button data-t="ps">PowerShell</button><button data-t="cmd">CMD</button><button data-t="man">Kézi, .exe nélkül</button></div><pre id="code"></pre><div class="row"><button id="copy">Másolás</button><span id="hint" style="color:var(--m)"></span></div></section>
+<section class="w rv"><h2><svg class="logo tag" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>Billentyűk a modban</h2><div class="row" id="kb"></div><p id="kbi" style="color:var(--m)">Válassz egy kombinációt.</p></section>
+<section class="w rv"><h2><svg class="logo tag" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>Telepítés előtt</h2><div class="grid"><div><b>Rendszer</b>Windows 10 vagy 11.</div><div><b>Spotify</b>A spotify.com-ról, nem a Microsoft Store-ból.</div><div><b>Spicetify</b>Ha hiányzik, a telepítő felajánlja.</div><div><b>Spotify-frissítés után</b>Ha eltűnt a mod, nyomd meg a telepítő Javítás gombját.</div></div></section>
+<section class="w rv"><h2><svg class="logo tag" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg>Gyakori kérdések</h2><details><summary>Kell hozzá valami előre?</summary><p>Windows és a spotify.com-ról telepített Spotify. A Spicetify telepítését a setup felajánlja.</p></details><details><summary>Miért figyelmeztet a Windows?</summary><p>A telepítőnek nincs fizetős digitális tanúsítványa.</p></details><details><summary>Eltávolítható?</summary><p>Igen, a telepítő Visszaállítás gombjával.</p></details></section>
+<footer><svg class="logo foot" viewBox="20 20 160 160" aria-hidden="true"><path class="l1" d="M100 36L162 69L100 102L38 69Z"/><path class="core" d="M100 53L130 69L100 85L70 69Z"/><path class="l2" d="M40 101L100 133L160 101"/><path class="l3" d="M40 128L100 160L160 128"/></svg><b>CREATED BY MATEOSZ</b>phantom.deck · nem hivatalos projekt, nincs kapcsolatban a Spotifyval</footer>
+<div id="pal"><div class="box"><input id="q" placeholder="Parancs…" autocomplete="off"><div id="list"></div></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,win=$("#win");
-const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const cv=$("#fx"),g=cv.getContext("2d");let W,H,mx=-999,my=-999,dots=[];
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;dots=Array.from({length:Math.min(110,W/11)},()=>({x:Math.random()*W,y:Math.random()*H,vx:Math.random()-.5,vy:Math.random()-.5}))}
-function draw(){g.clearRect(0,0,W,H);const c=getComputedStyle(root).getPropertyValue("--a");
-  for(const d of dots){d.x=(d.x+d.vx*.5+W)%W;d.y=(d.y+d.vy*.5+H)%H;const k=Math.hypot(d.x-mx,d.y-my);
-    if(k<160){g.strokeStyle=c;g.globalAlpha=1-k/160;g.beginPath();g.moveTo(d.x,d.y);g.lineTo(mx,my);g.stroke()}
-    g.globalAlpha=.5;g.fillStyle="#fff";g.fillRect(d.x,d.y,2,2)}
-  g.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
-size();draw();addEventListener("resize",size);
-addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;$("#hud").textContent=`X ${mx|0}  Y ${my|0}`});
-addEventListener("scroll",()=>$("#prog").style.width=scrollY/(root.scrollHeight-innerHeight)*100+"%");
-const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});$$(".rv").forEach(x=>io.observe(x));
-$$(".card").forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${((e.clientY-r.top)/r.height-.5)*-14}deg)`};c.onpointerleave=()=>c.style.transform=""});
+const make=(to,text,fn)=>{const b=document.createElement("button");b.textContent=text;b.onclick=fn;$(to).append(b);return b};
+if("IntersectionObserver"in window){root.classList.add("js");const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));$$(".rv").forEach(x=>io.observe(x))}
 $$("[data-v]").forEach(i=>i.oninput=()=>win.style.setProperty(i.dataset.v,i.value+(i.dataset.u||"")));
-const filt=()=>$("#bg").style.filter=`brightness(${$("#br").value}%) blur(${$("#bl").value}px)`;$("#br").oninput=$("#bl").oninput=filt;
+$("#br").oninput=e=>$("#bg").style.filter=`brightness(${e.target.value}%)`;
 const accent=c=>{root.style.setProperty("--a",c);$("#col").value=c};$("#col").oninput=e=>accent(e.target.value);
 $("#img").onchange=e=>{const f=e.target.files[0];if(f)$("#bg").style.backgroundImage=`url(${URL.createObjectURL(f)})`};
-const flip=()=>win.classList.toggle("flip"),zen=()=>win.classList.toggle("zen");
-const random=()=>{accent("#"+(Math.random()*0xffffff|0).toString(16).padStart(6,"0"));$$("[data-v]").forEach(i=>{i.value=Math.random()*i.max;i.oninput()})};
+const flip=()=>win.classList.toggle("flip"),zen=()=>win.classList.toggle("zen"),random=()=>accent("#"+(Math.random()*0xffffff|0).toString(16).padStart(6,"0"));
 $("#flip").onclick=flip;$("#zen").onclick=zen;$("#rnd").onclick=random;
-let t=10,timer;$("#pp").onclick=e=>{if(timer){clearInterval(timer);timer=0;e.target.textContent="▶"}else{e.target.textContent="⏸";timer=setInterval(()=>$("#play i").style.setProperty("--t",(t=(t+1)%100)+"%"),200)}};
-const go=id=>$(id).scrollIntoView();
-const actions={"Letöltés":()=>$("#dl").click(),"Szimulátor":()=>go("#lab"),"Terminál":()=>{go("#tm");$("#cmd").focus({preventScroll:true})},"Elrendezés csere":flip,"Zen mód":zen,"Véletlen téma":random};
-function pal(open){$("#pal").style.display=open?"grid":"none";if(open){$("#q").value="";list();$("#q").focus()}}
-function list(){$("#list").replaceChildren(...Object.keys(actions).filter(n=>n.toLowerCase().includes($("#q").value.toLowerCase())).map(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{pal(false);actions[n]()};return b}))}
-$("#q").oninput=list;$("#openPal").onclick=()=>pal(true);$("#pal").onclick=e=>e.target.id==="pal"&&pal(false);
-addEventListener("keydown",e=>{if(e.ctrlKey&&e.key.toLowerCase()==="k"){e.preventDefault();pal(true)}if(e.key==="Escape")pal(false);if(e.key==="Enter"&&e.target.id==="q")$("#list button")?.click()});
+let t=10,timer;$("#pp").onclick=e=>{if(timer){clearInterval(timer);timer=0}else timer=setInterval(()=>$("#play i").style.setProperty("--t",(t=(t+1)%100)/100),200);e.target.textContent=timer?"⏸":"▶"};
+const STEP=["Értesítő ablak jelenik meg a Spotifyban.","A mod ellenőrzi, hogy a frissítés hiteles-e.","Egy kattintás, és feltelepül.","A felület újratöltődik az új verzióval."],nodes=$$("#flow button");
+const pick=i=>{nodes.forEach((n,j)=>n.classList.toggle("on",i===j));$("#info").textContent=STEP[i];$(".runner").style.left=i*33.333+"%"};nodes.forEach((n,i)=>n.onclick=()=>pick(i));
+let playing;const run=()=>{if(playing)return;let i=0;pick(0);playing=setInterval(()=>{pick(++i);if(i===3){clearInterval(playing);playing=0}},900)};$("#run").onclick=run;
 const EXE=$("#dl").href,RAW="https://raw.githubusercontent.com/permaszigetitapolgato-create/phantom-deck/main/src/zero-panel.js";
-const CODE={ps:`$f="$env:TEMP\\PhantomDeck-Ignition.exe"; iwr "${EXE}" -OutFile $f -UseBasicParsing; Start-Process $f`,
-  cmd:`curl -fL -o "%TEMP%\\PhantomDeck-Ignition.exe" "${EXE}" && start "" "%TEMP%\\PhantomDeck-Ignition.exe"`,
-  man:`iwr "${RAW}" -OutFile "$env:APPDATA\\spicetify\\Extensions\\zero-panel.js" -UseBasicParsing\nspicetify config extensions zero-panel.js\nspicetify apply`};
-const HINT={ps:"Letölti a legfrissebb telepítőt és elindítja.",cmd:"Windows 10 (1803) vagy újabb kell hozzá.",man:"PowerShellben futtasd. A Spicetify legyen már telepítve."};
-let tab="ps";function show(k){tab=k;$("#code").textContent=CODE[k];$("#hint").textContent=HINT[k];$$("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k))}
-$$("[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));show("ps");
-$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(CODE[tab]);$("#hint").textContent="Vágólapra másolva ✔"}catch{getSelection().selectAllChildren($("#code"));$("#hint").textContent="Kijelöltem, nyomj Ctrl+C-t."}};
-const STEP=["Megjelenik egy értesítő ablak a Spotifyban.","A mod ellenőrzi, hogy a frissítés hiteles-e.","Egy kattintás, és feltelepül.","A felület újratöltődik az új verzióval."];
-const nodes=$$("#flow g"),pick=i=>{nodes.forEach((n,j)=>n.classList.toggle("on",i===j));$("#info").textContent=STEP[i]};
-nodes.forEach((n,i)=>n.onclick=()=>pick(i));let busy=false;
-function run(){if(busy)return;busy=true;const p=$("#pkt"),X=[80,295,510,720];p.style.opacity=1;let t0;
-  const step=now=>{t0??=now;const t=Math.min(3,(now-t0)/1100),i=Math.min(2,Math.floor(t)),k=t-i,e=k*k*(3-2*k);p.setAttribute("cx",X[i]+(X[i+1]-X[i])*e);pick(Math.round(t));
-    if(t<3)requestAnimationFrame(step);else{busy=false;p.style.opacity=0}};requestAnimationFrame(step)}
-$("#run").onclick=run;
-const say=t=>{const o=$("#out");o.textContent+="\n"+t;o.scrollTop=o.scrollHeight};
-const cmds={help:()=>"Parancsok: "+Object.keys(cmds).join(", "),letoltes:()=>{$("#dl").click();return"Letöltés indul…"},verzio:()=>$("#ver").textContent,
-  cmd:()=>{show("cmd");go("#cli");return CODE.cmd},powershell:()=>{show("ps");go("#cli");return CODE.ps},kezi:()=>{show("man");go("#cli");return CODE.man},
-  szin:()=>{random();return"Új téma."},flip:()=>{flip();return"Elrendezés cserélve."},zen:()=>{zen();return"Zen mód átváltva."},frissites:()=>{go("#pipe");run();return"Szimuláció indul."},
-  modulok:()=>$$(".card b").map(b=>b.textContent).join("\n"),author:()=>"created by mateosz",ido:()=>new Date().toLocaleString("hu-HU"),clear:()=>""};
-const past=[];let at=0;
-function exec(raw){const v=raw.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(!v)return;past.push(v);at=past.length;
-  if(v==="clear"){$("#out").textContent="";return}say("> "+v);say(Object.hasOwn(cmds,v)?cmds[v]():"Ismeretlen parancs. Írd be: help")}
-$("#cmd").onkeydown=e=>{const i=e.target;
-  if(e.key==="Enter"){exec(i.value);i.value=""}
-  else if(e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();at=Math.max(0,Math.min(past.length,at+(e.key==="ArrowUp"?-1:1)));i.value=past[at]||""}
-  else if(e.key==="Tab"&&i.value){const m=Object.keys(cmds).find(c=>c.startsWith(i.value.toLowerCase()));if(m&&m!==i.value){e.preventDefault();i.value=m}}};
-for(const c of ["help","letoltes","verzio","powershell","cmd","frissites","szin","clear"]){const b=document.createElement("button");b.textContent=c;b.onclick=()=>exec(c);$("#chips").append(b)}
-$("#term").onclick=e=>{if(!e.target.closest("button")&&!getSelection().toString())$("#cmd").focus({preventScroll:true})};
-Object.assign(actions,{"Telepítés CMD / PowerShell":()=>go("#cli"),"Frissítés bemutató":()=>cmds.frissites()});
-fetch("https://api.github.com/repos/permaszigetitapolgato-create/phantom-deck/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
-  const a=r.assets.find(x=>x.name.endsWith(".exe"));$("#ver").textContent=`${r.tag_name} · ${a?a.download_count:0} letöltés`}).catch(()=>{});
-
-const core=$("#core"),plates=$$(".ex i"),arts=$$(".info article");
-function explode(){const r=core.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),n=Math.min(2,p*3|0);core.style.setProperty("--p",Math.min(1,p*2.5));plates.forEach((x,i)=>x.classList.toggle("on",i===n));arts.forEach((x,i)=>x.classList.toggle("on",i===n))}
-addEventListener("scroll",explode,{passive:true});explode();
-const sc=$("#scope"),sg=sc.getContext("2d");let ph=0;
-function scope(){const w=sc.width=sc.clientWidth,h=sc.height=70,amp=timer?26:5;sg.strokeStyle=getComputedStyle(root).getPropertyValue("--a");sg.lineWidth=2;sg.beginPath();
- for(let x=0;x<=w;x+=3)sg.lineTo(x,h/2+Math.sin(x*.045+ph)*Math.sin(x*.011+ph*.6)*amp);sg.stroke();ph+=timer?.14:.03;if(!still)requestAnimationFrame(scope)}scope();
-$$("h2").forEach(h=>{const text=h.textContent;new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();if(still)return;let k=0;const id=setInterval(()=>{h.textContent=[...text].map((c,i)=>i<k||c===" "?c:"<>/#01"[Math.random()*6|0]).join("");if(k++>text.length){clearInterval(id);h.textContent=text}},35)}).observe(h)});
-const dl=$("#dl");dl.onpointermove=e=>{const r=dl.getBoundingClientRect();dl.style.translate=`${(e.clientX-r.left-r.width/2)*.2}px ${(e.clientY-r.top-r.height/2)*.35}px`};dl.onpointerleave=()=>dl.style.translate="";
-const keys=["--o","--r","br","bl","col"],ctl=k=>k[0]==="-"?$(`[data-v="${k}"]`):$("#"+k);
-$("#share").onclick=async e=>{location.hash=new URLSearchParams(keys.map(k=>[k,ctl(k).value]));try{await navigator.clipboard.writeText(location.href);e.target.textContent="Link másolva ✓"}catch{e.target.textContent="Másold ki a címsorból"}};
-const saved=new URLSearchParams(location.hash.slice(1));
-keys.forEach(k=>{const v=saved.get(k);if(v&&/^#?[\w.]+$/.test(v)){const i=ctl(k);i.value=v;i.oninput({target:i})}});
-Object.assign(actions,{"Rétegek":()=>go("#core"),"Lejátszás":()=>$("#pp").click()});
-const count=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;count.unobserve(e.target);const n=+e.target.dataset.n;let i=0;const f=()=>{e.target.textContent=Math.round(n*++i/40);if(i<40)requestAnimationFrame(f)};f()}));$$("[data-n]").forEach(x=>count.observe(x));
-addEventListener("pointermove",e=>{const r=$("#ring");r.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;r.classList.toggle("big",!!e.target.closest("a,button,summary,g,.card"))});
-$$(".btn.main").forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.2}px ${(e.clientY-r.top-r.height/2)*.35}px`};b.onpointerleave=()=>b.style.translate=""});
-const FACTS=["A zenekarok gyakran a 440 Hz-es A hanghoz hangolnak, ezt az ISO 16 szabvány rögzíti.","Ha egy hang frekvenciáját megduplázod, egy oktávval magasabbat hallasz.","Az egyenletes hangolásban a szomszédos félhangok aránya a 2 tizenkettedik gyöke, körülbelül 1,0595.","A CD hangja másodpercenként 44 100 mintából áll.","Az emberi hallás nagyjából 20 Hz és 20 kHz között működik, a felső határ a korral csökken.","A hang 20 °C-os levegőben körülbelül 343 métert tesz meg másodpercenként.","A Spotifyt 2006-ban alapították Stockholmban, a szolgáltatás 2008-ban indult.","A négyszöghullám az alaphang mellett csak páratlan felharmonikusokat tartalmaz."];
-let fi=0;const fact=()=>{$("#fact").textContent=FACTS[fi];$("#fn").textContent=`${fi+1} / ${FACTS.length}`};$("#nextf").onclick=()=>{fi=(fi+1)%FACTS.length;fact()};fact();
-let ac,an,wave="sine",raf;const scopeCv=$("#wave"),wg=scopeCv.getContext("2d");
-function trace(){const d=new Uint8Array(an.fftSize);an.getByteTimeDomainData(d);wg.clearRect(0,0,900,160);wg.strokeStyle=getComputedStyle(root).getPropertyValue("--a");wg.lineWidth=2;wg.beginPath();d.forEach((v,i)=>sg[i?"lineTo":"moveTo"](i/d.length*900,(v-128)*1.8+80));wg.stroke();raf=requestAnimationFrame(trace)}
-function note(i){ac??=new AudioContext();ac.resume();if(!an){an=ac.createAnalyser();an.connect(ac.destination)}
-  const f=261.63*2**([0,2,4,5,7,9,11,12][i]/12),o=ac.createOscillator(),v=ac.createGain();o.type=wave;o.frequency.value=f;v.gain.setValueAtTime(.18,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.8);o.connect(v).connect(an);o.start();o.stop(ac.currentTime+.8);
-  $("#hz").textContent=f.toFixed(2)+" Hz";const b=$$("#keys button")[i];b.classList.add("on");setTimeout(()=>b.classList.remove("on"),150);if(!raf)trace()}
-[..."ASDFGHJK"].forEach((k,i)=>{const b=document.createElement("button");b.textContent=k;b.onpointerdown=()=>note(i);b.onclick=e=>e.detail||note(i);$("#keys").append(b)});
-$$("[data-w]").forEach(b=>b.onclick=()=>{wave=b.dataset.w;$$("[data-w]").forEach(x=>x.setAttribute("aria-pressed",x===b));note(0)});
-addEventListener("keydown",e=>{const i="asdfghjk".indexOf(e.key.toLowerCase());if(i>=0&&e.key.length===1&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.target.closest("input"))note(i)});
-let taps=[];$("#tap").onclick=()=>{const n=performance.now();if(n-taps.at(-1)>2500)taps=[];taps.push(n);taps=taps.slice(-8);const b=$("#tap");b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),120);
-  $("#bpmv").textContent=taps.length>1?Math.round(60000*(taps.length-1)/(n-taps[0]))+" BPM":"Koppints tovább…"};
-const KB={"Alt+B":"Panel megnyitása","Ctrl+K":"Parancspaletta","Alt+↑ ↓":"Hangerő","Alt+← →":"Ugrás a dalban","Alt+L":"A–B ismétlés","Alt+H":"Felület elrejtése","Alt+T":"Dalszöveg mód","Alt+A":"Ambient mód"};
-for(const [k,v] of Object.entries(KB)){const b=document.createElement("button");b.textContent=k;b.onclick=()=>{$$("#kb button").forEach(x=>x.classList.toggle("on",x===b));$("#kbi").textContent=v};$("#kb").append(b)}
+const CODE={ps:`$f="$env:TEMP\\PhantomDeck-Ignition.exe"; iwr "${EXE}" -OutFile $f -UseBasicParsing; Start-Process $f`,cmd:`curl -fL -o "%TEMP%\\PhantomDeck-Ignition.exe" "${EXE}" && start "" "%TEMP%\\PhantomDeck-Ignition.exe"`,man:`iwr "${RAW}" -OutFile "$env:APPDATA\\spicetify\\Extensions\\zero-panel.js" -UseBasicParsing\nspicetify config extensions zero-panel.js\nspicetify apply`};
+const HINT={ps:"Letölti és elindítja a telepítőt.",cmd:"Windows 10 (1803) vagy újabb.",man:"PowerShellben, telepített Spicetify mellett."};
+let tab;const show=k=>{tab=k;$("#code").textContent=CODE[k];$("#hint").textContent=HINT[k];$$("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===k))};$$("[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));show("ps");
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(CODE[tab]);$("#hint").textContent="Másolva ✔"}catch{getSelection().selectAllChildren($("#code"));$("#hint").textContent="Kijelöltem, nyomj Ctrl+C-t."}};
+const go=id=>$(id).scrollIntoView();
+const KB={"Alt+B":"Panel","Ctrl+K":"Parancspaletta","Alt+↑↓":"Hangerő","Alt+←→":"Ugrás a dalban","Alt+L":"A–B ismétlés","Alt+H":"Felület elrejtése","Alt+T":"Dalszöveg mód","Alt+A":"Ambient mód"};
+Object.entries(KB).forEach(([k,v])=>make("#kb",k,e=>{$$("#kb button").forEach(x=>x.classList.toggle("on",x===e.target));$("#kbi").textContent=v}));
+const actions={"Letöltés":()=>$("#dl").click(),"Szimulátor":()=>go("#lab"),"CMD / PowerShell":()=>go("#cli"),"Elrendezés csere":flip,"Zen mód":zen,"Véletlen szín":random};
+const pal=o=>{$("#pal").style.display=o?"flex":"none";if(o){$("#q").value="";list();$("#q").focus()}};
+const list=()=>{$("#list").replaceChildren();Object.keys(actions).filter(n=>n.toLowerCase().includes($("#q").value.toLowerCase())).forEach(n=>make("#list",n,()=>{pal(false);actions[n]()}))};
+$("#q").oninput=list;$("#openPal").onclick=()=>pal(true);$("#pal").onclick=e=>e.target.id==="pal"&&pal(false);
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.ctrlKey&&k==="k"){e.preventDefault();pal(true)}else if(k==="escape")pal(false);else if(k==="enter"&&e.target.id==="q")$("#list button")?.click()});
+fetch("https://api.github.com/repos/permaszigetitapolgato-create/phantom-deck/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{const a=r.assets.find(x=>x.name.endsWith(".exe"));$("#ver").textContent=`${r.tag_name} · ${a?a.download_count:0} letöltés`}).catch(()=>{});
 </script></body></html>
