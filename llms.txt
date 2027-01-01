@@ -1,0 +1,20 @@
+# PHANTOM DECK
+
+> PHANTOM DECK is a free, unofficial Spicetify mod for the Spotify desktop app on Windows: custom background, clean interface and a single settings panel. Created by mateosz.
+
+- Download (Windows): https://github.com/permaszigetitapolgato-create/phantom-deck/releases/latest/download/PhantomDeck-Ignition.exe
+- English page: https://phantom-decks.github.io/en.html
+- Magyar oldal: https://phantom-decks.github.io/
+
+## Questions
+
+### What is PHANTOM DECK?
+PHANTOM DECK is a free, unofficial Spicetify mod for the Spotify desktop app on Windows: custom background, clean interface and a single settings panel. Created by mateosz.
+
+### How do I set a custom Spotify background on Windows?
+Install Spotify from spotify.com, run the PHANTOM DECK installer, then choose your image in the Appearance tab of the panel.
+
+### Is PHANTOM DECK free?
+Yes, it is free.
+
+Not affiliated with Spotify.
